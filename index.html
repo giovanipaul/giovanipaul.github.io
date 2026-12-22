@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  @keyframes rise{to{opacity:1;transform:none}}
  .project-card,.featured{position:relative}
  .project-card::after,.featured::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.85),rgba(255,255,255,.25) 45%,transparent 70%)}
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(11,107,85,.10),rgba(255,255,255,.28) 40%,transparent 70%)}
  .project-card:hover::after,.featured:hover::after{opacity:1}
  .project img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
  .project:hover img{transform:scale(1.07)}
@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const btn=document.createElement('button');btn.id='theme-toggle';btn.type='button';
  const set=m=>{document.documentElement.dataset.theme=m;btn.textContent=m==='dark'?'☀ Light':'☾ Dark';
   btn.setAttribute('aria-label','Switch to '+(m==='dark'?'light':'dark')+' mode')};
- set(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ set('light');
  btn.addEventListener('click',()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark'));
  document.querySelector('.nav-links').append(btn);
 });
@@ -254,4 +254,18 @@ document.addEventListener('DOMContentLoaded',()=>{
  map.forEach((a,id)=>{const s=document.getElementById(id);if(s)io.observe(s)});
 });
 </script>
-<style>@media(max-width:640px){.nav{flex-wrap:wrap;gap:8px}.nav-links{flex-wrap:wrap;gap:14px;font-size:14px}#theme-toggle{min-height:32px;padding:4px 10px}}</style></body></html>
+<style>@media(max-width:640px){.nav{flex-wrap:wrap;gap:8px}.nav-links{flex-wrap:wrap;gap:14px;font-size:14px}#theme-toggle{min-height:32px;padding:4px 10px}}</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.featured,.project-card').forEach(card=>{
+  let tx=50,ty=50,x=50,y=50,raf=null;
+  const loop=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;
+   card.style.setProperty('--mx',x+'%');card.style.setProperty('--my',y+'%');
+   raf=Math.abs(tx-x)>.05||Math.abs(ty-y)>.05?requestAnimationFrame(loop):null};
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
+   tx=(e.clientX-r.left)/r.width*100;ty=(e.clientY-r.top)/r.height*100;
+   if(!raf)raf=requestAnimationFrame(loop)});
+ });
+});
+</script>
+</body></html>
