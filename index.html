@@ -186,31 +186,75 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 </article>
 <article class="project project-card"><div class="project-image"><img src="assets/swolemates-thumb.png" alt="SwoleMates app for finding a training partner" loading="lazy"></div><div class="project-copy"><p class="eyebrow">04 · Mobile</p><h3>SwoleMates</h3><p>Team senior project. My contribution was the nutrition and calorie tracker and the nutrition-goal calculator. The image and live app show the overall partner-discovery experience the team built.</p><div class="project-links"><a href="https://rehman20052.github.io/SwoleMates/">Live app ↗</a><a href="https://github.com/rehman20052/SwoleMates">Source code ↗</a></div></div>
-<div class="mini2 swole-demo">
- <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span><strong>SwoleMates · live app</strong></div>
+<div class="mini2 swole-demo" id="swole-tour" role="region" aria-label="SwoleMates screenshot tour">
+ <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span><strong>SwoleMates · guided tour</strong></div>
  <div class="swole-body">
-  <p>This is the team's deployed app. Gio contributed nutrition and calorie tracking and the nutrition-goal calculator.</p>
-  <div class="swole-phone" id="swole-placeholder"><button class="button swole-load" id="swole-load" type="button">Load the live app</button></div>
+  <div class="swole-phone">
+   <img class="swole-slide active" src="assets/swole-tour/discover.jpg" alt="Discover screen showing nearby workout partners">
+   <img class="swole-slide" src="assets/swole-tour/schedule.jpg" alt="Schedule screen for arranging a partner workout" aria-hidden="true">
+   <img class="swole-slide" src="assets/swole-tour/training.jpg" alt="Training dashboard showing workout progress" aria-hidden="true">
+   <img class="swole-slide" src="assets/swole-tour/fuel.jpg" alt="Fuel screen showing the daily nutrition overview" aria-hidden="true">
+   <img class="swole-slide" src="assets/swole-tour/macro.jpg" alt="Macro plan based on nutrition goals" aria-hidden="true">
+   <img class="swole-slide" src="assets/swole-tour/recipes.jpg" alt="Recipes selected for the nutrition plan" aria-hidden="true">
+  </div>
+  <p class="swole-caption" id="swole-caption">1 · Discover partners near you</p>
+  <div class="swole-controls" aria-label="Tour controls">
+   <button type="button" id="swole-prev" aria-label="Previous screen">←</button>
+   <div class="swole-dots" aria-label="Choose a screen">
+    <button type="button" class="swole-dot" aria-label="Screen 1: Discover partners near you" aria-current="true"></button>
+    <button type="button" class="swole-dot" aria-label="Screen 2: Schedule a partner workout"></button>
+    <button type="button" class="swole-dot" aria-label="Screen 3: Training dashboard and progress"></button>
+    <button type="button" class="swole-dot" aria-label="Screen 4: Fuel: daily nutrition overview"></button>
+    <button type="button" class="swole-dot" aria-label="Screen 5: Macro plan from your goals"></button>
+    <button type="button" class="swole-dot" aria-label="Screen 6: Recipes that fit the plan"></button>
+   </div>
+   <button type="button" id="swole-next" aria-label="Next screen">→</button>
+  </div>
+  <p class="swole-note">Screenshots from the team's final build. My contribution: nutrition/calorie tracking and the nutrition-goal calculator.</p>
  </div>
 </div>
 <style>
-.swole-body{padding:20px 22px}
-.project .swole-body p{margin:0 0 16px;color:#cfcfd6;font-size:13px}
-.swole-phone{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;height:600px;margin:auto;background:#171b22;border:6px solid #343b48;border-radius:24px;overflow:hidden}
-.swole-load{background:#e8ebf0;color:#101318;border-color:#e8ebf0;cursor:pointer}
-.swole-load:focus-visible{outline:3px solid #3ecfae;outline-offset:4px}
-iframe.swole-phone{display:block}
+.swole-body{padding:20px 22px;text-align:center}
+.swole-phone{position:relative;width:min(100%,288px);aspect-ratio:508/1100;margin:auto;background:#171b22;border:6px solid #343b48;border-radius:24px;overflow:hidden}
+.swole-phone .swole-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .5s ease,transform .5s ease}
+.swole-phone .swole-slide.active,.project:hover .swole-phone .swole-slide.active{opacity:1;transform:scale(1)}
+.project:hover .swole-phone .swole-slide:not(.active){transform:scale(1.03)}
+.project .swole-body .swole-caption{min-height:2.8em;margin:14px 0 4px;color:#f2f2f5;font-size:14px;font-weight:600}
+.swole-controls,.swole-dots{display:flex;align-items:center;justify-content:center;gap:4px}
+.swole-controls button{cursor:pointer;border:0;background:transparent;color:#f2f2f5;min-width:36px;min-height:36px;font-size:20px}
+.swole-controls .swole-dot{min-width:28px;min-height:36px;position:relative}
+.swole-dot::after{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:#9b9da6;top:14px;left:10px}
+.swole-dot[aria-current]::after{background:#3ecfae;box-shadow:0 0 0 2px #3ecfae}
+.swole-controls button:focus-visible{outline:3px solid #3ecfae;outline-offset:2px}
+.project .swole-body .swole-note{margin:16px 0 0;color:#cfcfd6;font-size:13px}
+@media (prefers-reduced-motion:reduce){.swole-phone .swole-slide{transition:none}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const button=document.getElementById('swole-load'),placeholder=document.getElementById('swole-placeholder');
- button.addEventListener('click',()=>{
-  const frame=document.createElement('iframe');
-  frame.className='swole-phone';frame.title='SwoleMates live team app';frame.loading='lazy';
-  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups');
-  frame.referrerPolicy='no-referrer';frame.src='https://rehman20052.github.io/SwoleMates/';
-  placeholder.replaceWith(frame);
- });
+ const tour=document.getElementById('swole-tour'),slides=[...tour.querySelectorAll('.swole-slide')],dots=[...tour.querySelectorAll('.swole-dot')],caption=document.getElementById('swole-caption');
+ const labels=['Discover partners near you','Schedule a partner workout','Training dashboard and progress',"Fuel: daily nutrition overview (Gio’s contribution)","Macro plan from your goals (Gio’s contribution)",'Recipes that fit the plan'];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let current=0,timer=null,visible=false,hovered=false,focused=false,touched=false;
+ function show(index){
+  current=(index+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',i===current?'false':'true');i===current?dots[i].setAttribute('aria-current','true'):dots[i].removeAttribute('aria-current')});
+  caption.textContent=`${current+1} · ${labels[current]}`;
+ }
+ function schedule(){
+  clearTimeout(timer);timer=null;
+  if(visible&&!hovered&&!focused&&!touched&&!motion.matches) timer=setTimeout(()=>{show(current+1);schedule()},2800);
+ }
+ document.getElementById('swole-prev').addEventListener('click',()=>{show(current-1);schedule()});
+ document.getElementById('swole-next').addEventListener('click',()=>{show(current+1);schedule()});
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule()}));
+ tour.addEventListener('mouseenter',()=>{hovered=true;schedule()});
+ tour.addEventListener('mouseleave',()=>{hovered=false;schedule()});
+ tour.addEventListener('focusin',()=>{focused=true;schedule()});
+ tour.addEventListener('focusout',event=>{if(!tour.contains(event.relatedTarget)){focused=false;schedule()}});
+ tour.addEventListener('touchstart',()=>{touched=true;schedule()},{passive:true});
+ if(motion.addEventListener) motion.addEventListener('change',schedule);
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:0.1}).observe(tour)}
+ else {const check=()=>{const rect=tour.getBoundingClientRect();visible=rect.bottom>0&&rect.top<window.innerHeight;schedule()};window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);check()}
 });
 </script>
 </article></div>
