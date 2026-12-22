@@ -7,11 +7,15 @@
 <meta name="theme-color" content="#f5f4f0">
 <title>Giovani Paul | Software &amp; Security Engineering</title>
 <link rel="canonical" href="https://giovanipaul.github.io/">  
+<link rel="icon" type="image/png" href="favicon.png">
   <meta name=google-site-verification content=VxJXUQ3PQbxW82ihbPt5uqLDSDZ0rA8ehHcYa-niaVc>
   <meta property=og:type content=profile>
   <meta property=og:url content=https://giovanipaul.github.io/>
   <meta property=og:title content="Giovani Paul | Software &amp; Security Engineering">
   <meta property=og:description content="Giovani Paul is a computer science senior at Farmingdale State College in New York building software and security tools, including ThreatLens, a Python log-analysis tool with 182 tests.">
+  <meta property="og:image" content="https://giovanipaul.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://giovanipaul.github.io/og-image.png">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Giovani Paul",
     "url":"https://giovanipaul.github.io/","sameAs":["https://www.linkedin.com/in/giovanipaul/",
@@ -191,11 +195,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="swole-body">
   <div class="swole-phone">
    <img class="swole-slide active" src="assets/swole-tour/discover.jpg" alt="Discover screen showing nearby workout partners">
-   <img class="swole-slide" src="assets/swole-tour/schedule.jpg" alt="Schedule screen for arranging a partner workout" aria-hidden="true">
-   <img class="swole-slide" src="assets/swole-tour/training.jpg" alt="Training dashboard showing workout progress" aria-hidden="true">
-   <img class="swole-slide" src="assets/swole-tour/fuel.jpg" alt="Fuel screen showing the daily nutrition overview" aria-hidden="true">
-   <img class="swole-slide" src="assets/swole-tour/macro.jpg" alt="Macro plan based on nutrition goals" aria-hidden="true">
-   <img class="swole-slide" src="assets/swole-tour/recipes.jpg" alt="Recipes selected for the nutrition plan" aria-hidden="true">
+   <img class="swole-slide" src="assets/swole-tour/schedule.jpg" alt="Schedule screen for arranging a partner workout" aria-hidden="true" loading="lazy">
+   <img class="swole-slide" src="assets/swole-tour/training.jpg" alt="Training dashboard showing workout progress" aria-hidden="true" loading="lazy">
+   <img class="swole-slide" src="assets/swole-tour/fuel.jpg" alt="Fuel screen showing the daily nutrition overview" aria-hidden="true" loading="lazy">
+   <img class="swole-slide" src="assets/swole-tour/macro.jpg" alt="Macro plan based on nutrition goals" aria-hidden="true" loading="lazy">
+   <img class="swole-slide" src="assets/swole-tour/recipes.jpg" alt="Recipes selected for the nutrition plan" aria-hidden="true" loading="lazy">
   </div>
   <p class="swole-caption" id="swole-caption">1 · Discover partners near you</p>
   <div class="swole-controls" aria-label="Tour controls">
@@ -209,6 +213,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <button type="button" class="swole-dot" aria-label="Screen 6: Recipes that fit the plan"></button>
    </div>
    <button type="button" id="swole-next" aria-label="Next screen">→</button>
+   <button type="button" id="swole-pause" aria-label="Pause tour" aria-pressed="false">Ⅱ</button>
   </div>
   <p class="swole-note">Screenshots from the team's final build. My contribution: nutrition/calorie tracking and the nutrition-goal calculator.</p>
  </div>
@@ -233,8 +238,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.addEventListener('DOMContentLoaded',()=>{
  const tour=document.getElementById('swole-tour'),slides=[...tour.querySelectorAll('.swole-slide')],dots=[...tour.querySelectorAll('.swole-dot')],caption=document.getElementById('swole-caption');
  const labels=['Discover partners near you','Schedule a partner workout','Training dashboard and progress',"Fuel: daily nutrition overview (Gio’s contribution)","Macro plan from your goals (Gio’s contribution)",'Recipes that fit the plan'];
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let current=0,timer=null,visible=false,hovered=false,focused=false,touched=false;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),pause=document.getElementById('swole-pause');
+ let current=0,timer=null,visible=false,hovered=false,focused=false,touched=false,paused=false;
  function show(index){
   current=(index+slides.length)%slides.length;
   slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',i===current?'false':'true');i===current?dots[i].setAttribute('aria-current','true'):dots[i].removeAttribute('aria-current')});
@@ -242,8 +247,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function schedule(){
   clearTimeout(timer);timer=null;
-  if(visible&&!hovered&&!focused&&!touched&&!motion.matches) timer=setTimeout(()=>{show(current+1);schedule()},2800);
+  if(visible&&!hovered&&!focused&&!touched&&!paused&&!motion.matches) timer=setTimeout(()=>{show(current+1);schedule()},2800);
  }
+ pause.addEventListener('click',()=>{paused=!paused;if(!paused)touched=false;pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Play tour':'Pause tour');pause.textContent=paused?'▶':'Ⅱ';schedule()});
  document.getElementById('swole-prev').addEventListener('click',()=>{show(current-1);schedule()});
  document.getElementById('swole-next').addEventListener('click',()=>{show(current+1);schedule()});
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule()}));
@@ -335,6 +341,7 @@ html[data-theme="dark"] .project p,html[data-theme="dark"] .hero-copy>p:not(.eye
 html[data-theme="dark"] .project .details{color:#cfcfd6}
 html[data-theme="dark"] #progress{background:var(--accent)}
 .eyebrow{color:var(--accent)!important}
+.contact .eyebrow{color:#3ecfae!important}
 #progress{background:var(--accent)!important}
 .project-links a{color:var(--accent)}
 .nav-links a:hover{color:var(--accent)}
