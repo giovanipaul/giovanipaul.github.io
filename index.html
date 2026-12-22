@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('#phish-teaser [data-answer]').forEach(b=>b.addEventListener('click',()=>{
   r.innerHTML=b.dataset.answer==='phishing'
    ?'<strong>Correct.</strong> Lookalike domain (micros0ft with a zero), urgency, and a verify link. Never enter a password after following an unexpected message link. <a href="https://phishsense-7ado.onrender.com">Play all 22 scenarios ↗</a>'
-   :'<strong>Not quite, this one is phishing.</strong> The sender domain is micros0ft-support.invalid, a lookalike with a zero, plus a 24-hour urgency push. <a href="https://phishsense-7ado.onrender.com">Play all 22 scenarios ↗</a>';
+   :'<strong class="wrong">Not quite, this one is phishing.</strong> The sender domain is micros0ft-support.invalid, a lookalike with a zero, plus a 24-hour urgency push. <a href="https://phishsense-7ado.onrender.com">Play all 22 scenarios ↗</a>';
  }));
 });
 </script>
@@ -186,6 +186,33 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 </article>
 <article class="project project-card"><div class="project-image"><img src="assets/swolemates-thumb.png" alt="SwoleMates app for finding a training partner" loading="lazy"></div><div class="project-copy"><p class="eyebrow">04 · Mobile</p><h3>SwoleMates</h3><p>Team senior project. My contribution was the nutrition and calorie tracker and the nutrition-goal calculator. The image and live app show the overall partner-discovery experience the team built.</p><div class="project-links"><a href="https://rehman20052.github.io/SwoleMates/">Live app ↗</a><a href="https://github.com/rehman20052/SwoleMates">Source code ↗</a></div></div>
+<div class="mini2 swole-demo">
+ <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span><strong>SwoleMates · live app</strong></div>
+ <div class="swole-body">
+  <p>This is the team's deployed app. Gio contributed nutrition and calorie tracking and the nutrition-goal calculator.</p>
+  <div class="swole-phone" id="swole-placeholder"><button class="button swole-load" id="swole-load" type="button">Load the live app</button></div>
+ </div>
+</div>
+<style>
+.swole-body{padding:20px 22px}
+.project .swole-body p{margin:0 0 16px;color:#cfcfd6;font-size:13px}
+.swole-phone{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;height:600px;margin:auto;background:#171b22;border:6px solid #343b48;border-radius:24px;overflow:hidden}
+.swole-load{background:#e8ebf0;color:#101318;border-color:#e8ebf0;cursor:pointer}
+.swole-load:focus-visible{outline:3px solid #3ecfae;outline-offset:4px}
+iframe.swole-phone{display:block}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const button=document.getElementById('swole-load'),placeholder=document.getElementById('swole-placeholder');
+ button.addEventListener('click',()=>{
+  const frame=document.createElement('iframe');
+  frame.className='swole-phone';frame.title='SwoleMates live team app';frame.loading='lazy';
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups');
+  frame.referrerPolicy='no-referrer';frame.src='https://rehman20052.github.io/SwoleMates/';
+  placeholder.replaceWith(frame);
+ });
+});
+</script>
 </article></div>
 </div></section>
 <section class="signal" id="approach"><div class="container"><p class="eyebrow">How I work</p><h2>Decisions behind the work.</h2><div class="decision-grid"><article class="decision"><h3>Explainable signals</h3><p>ThreatLens uses detection rules to flag patterns analysts can investigate. Optional AI explanations support those alerts; the rules handle detection.</p></article><article class="decision"><h3>Practice without exposure</h3><p>PhishSense uses fictional scenarios so learners can practice identifying suspicious messages.</p></article><article class="decision"><h3>Keep data local</h3><p>The password manager uses encrypted local storage to protect the vault on the user’s machine.</p></article></div></div></section>
@@ -362,4 +389,4 @@ document.addEventListener('DOMContentLoaded',()=>{
  if('ResizeObserver' in window)new ResizeObserver(update).observe(nav);
 });
 </script>
-</body></html>
+<style>.teaser-result strong.wrong{color:#ff8a7a}</style></body></html>
