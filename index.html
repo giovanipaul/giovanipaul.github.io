@@ -92,10 +92,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
 });
 </script>
-<div class="project-grid"><article class="project project-card"><div class="project-image"><img src="assets/phishsense-current.png" alt="Screenshot of the PhishSense training home screen" loading="lazy"></div><div class="project-copy"><p class="eyebrow">02 · Security education</p><h3>PhishSense</h3><p>A Spring Boot phishing-awareness simulator for practicing how to identify suspicious messages.</p><div class="project-links"><a href="https://phishsense-7ado.onrender.com">Live demo ↗</a><a href="https://github.com/giovanipaul/PhishSense">Source code ↗</a></div></div></article>
-<article class="project project-card"><div class="project-image"><img src="assets/password-terminal.png" alt="Secure Password Manager terminal creating an encrypted vault" loading="lazy"></div><div class="project-copy"><p class="eyebrow">03 · Security engineering</p><h3>Secure Password Manager</h3><p>A Java command-line password manager using AES-256-GCM and PBKDF2 (600,000 iterations) to protect an encrypted local vault. 43 JUnit tests.</p><div class="project-links"><a href="https://github.com/giovanipaul/SecurePasswordManager">Source code ↗</a></div></div></article>
-<article class="project project-card"><div class="project-image"><img src="assets/swolemates-thumb.png" alt="SwoleMates app for finding a training partner" loading="lazy"></div><div class="project-copy"><p class="eyebrow">04 · Mobile</p><h3>SwoleMates</h3><p>Team senior project. My contribution was the nutrition and calorie tracker and the nutrition-goal calculator. The image and live app show the overall partner-discovery experience the team built.</p><div class="project-links"><a href="https://rehman20052.github.io/SwoleMates/">Live app ↗</a><a href="https://github.com/rehman20052/SwoleMates">Source code ↗</a></div></div></article></div>
-<div class="teaser" id="phish-teaser">
+<div class="project-grid"><article class="project project-card"><div class="project-image"><img src="assets/phishsense-current.png" alt="Screenshot of the PhishSense training home screen" loading="lazy"></div><div class="project-copy"><p class="eyebrow">02 · Security education</p><h3>PhishSense</h3><p>A Spring Boot phishing-awareness simulator for practicing how to identify suspicious messages.</p><div class="project-links"><a href="https://phishsense-7ado.onrender.com">Live demo ↗</a><a href="https://github.com/giovanipaul/PhishSense">Source code ↗</a></div></div><div class="teaser" id="phish-teaser">
  <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
  <strong>PhishSense · try one scenario</strong><span class="mini-tag">1 of 22 in the full app</span></div>
  <div class="teaser-body">
@@ -135,6 +132,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  }));
 });
 </script>
+</article>
+<article class="project project-card"><div class="project-image"><img src="assets/password-terminal.png" alt="Secure Password Manager terminal creating an encrypted vault" loading="lazy"></div><div class="project-copy"><p class="eyebrow">03 · Security engineering</p><h3>Secure Password Manager</h3><p>A Java command-line password manager using AES-256-GCM and PBKDF2 (600,000 iterations) to protect an encrypted local vault. 43 JUnit tests.</p><div class="project-links"><a href="https://github.com/giovanipaul/SecurePasswordManager">Source code ↗</a></div></div></article>
+<article class="project project-card"><div class="project-image"><img src="assets/swolemates-thumb.png" alt="SwoleMates app for finding a training partner" loading="lazy"></div><div class="project-copy"><p class="eyebrow">04 · Mobile</p><h3>SwoleMates</h3><p>Team senior project. My contribution was the nutrition and calorie tracker and the nutrition-goal calculator. The image and live app show the overall partner-discovery experience the team built.</p><div class="project-links"><a href="https://rehman20052.github.io/SwoleMates/">Live app ↗</a><a href="https://github.com/rehman20052/SwoleMates">Source code ↗</a></div></div></article></div>
 </div></section>
 <section class="signal" id="approach"><div class="container"><p class="eyebrow">How I work</p><h2>Decisions behind the work.</h2><div class="decision-grid"><article class="decision"><h3>Explainable signals</h3><p>ThreatLens uses detection rules to flag patterns analysts can investigate. Optional AI explanations support those alerts; the rules handle detection.</p></article><article class="decision"><h3>Practice without exposure</h3><p>PhishSense uses fictional scenarios so learners can practice identifying suspicious messages.</p></article><article class="decision"><h3>Keep data local</h3><p>The password manager uses encrypted local storage to protect the vault on the user’s machine.</p></article></div></div></section>
 <section class="section" id="experience"><div class="container experience"><div><p class="eyebrow">Experience</p><h2>Four years screening what flies.</h2></div><div><article class="role"><p class="eyebrow">2022 – Present</p><h3>Security Screener · Lufthansa Cargo</h3><p>Screen air cargo for threats and prohibited items. First to troubleshoot the ETD and X-ray equipment before a ticket gets opened. Train incoming team members and run recurrent training.</p></article><article class="role"><p class="eyebrow">2022</p><h3>Student Fellow · Goldman Sachs 10,000 Small Businesses</h3><p>Matched with a small business for 20 hours a week. Compared 15 products and reviewed 10 competitor websites, then researched seven international markets and recommended five for expansion.</p></article></div></div></section>
@@ -277,4 +277,19 @@ document.addEventListener('DOMContentLoaded',()=>{
 .footer-links a svg{width:17px;height:17px;fill:currentColor;flex:none}
 .footer-links a:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
 </style>
-</body></html>
+
+<style>
+/* project spacing pass */
+.featured{margin-bottom:28px}
+#mini-analyzer{margin:0 0 56px}
+.project-grid{gap:28px}
+.project-card{padding:30px}
+.project-card .teaser{margin-top:22px}
+@media(min-width:900px){
+ .project-grid{grid-template-columns:1fr 1fr}
+ .project-card:first-child{grid-column:1/-1}
+ .project-card:first-child .teaser-body{max-width:640px}
+}
+section[id="projects"]{padding-bottom:40px}
+</style>
+<style>.teaser-body p{color:#e8ebf0}.teaser-from{color:#a7a7ae!important}.teaser-result{color:#cfcfd6!important}</style><style>.featured,.project-card{border:1px solid var(--line)}.featured:hover,.project-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}</style></body></html>
