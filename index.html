@@ -37,7 +37,7 @@
 <main id="main">
 <section class="container" id="home" aria-labelledby="hero-title"><div class="hero"><div class="hero-copy"><p class="eyebrow">Software + security engineering</p><h1 id="hero-title">I screen cargo by day.<br><em>I build security tools by night.</em></h1><p>I’m Giovani Paul, a computer science senior at Farmingdale State College in New York. I build software and security tools for real-world problems.</p><div class="actions"><a class="button button-dark" href="#projects">View projects</a><a class="button button-light" href="Giovani-Paul-Resume.pdf">View résumé</a></div></div><div class="hero-visual"><div class="hero-image"><img src="assets/giovani-paul-portrait.jpg" alt="Giovani Paul in professional attire"></div><div class="availability"><small>Open to opportunities</small><strong>New-grad software and security engineering roles from January 2027, and Summer 2027 internships</strong></div></div></div></section>
 <section class="section" id="projects"><div class="container"><div class="section-intro"><div><p class="eyebrow">Selected work</p><h2>Four projects. Three you can play with right here.</h2></div><p>Projects exploring security monitoring, phishing awareness, encrypted storage, and tools for everyday goals.</p></div>
-<article class="project featured"><div class="project-copy"><p class="eyebrow">01 · Featured project</p><h3>ThreatLens</h3><p>A Python and FastAPI security log analyzer that turns OpenSSH authentication logs into structured events and alerts for investigation.</p><p>Logs are normalized into structured events first, then four detection rules flag patterns like brute-force attempts. Optional AI explanations sit on top of those alerts; the rules, not the model, decide what gets flagged.</p><p class="details">4 detection rules · 182 tests · 98% coverage</p><div class="project-links"><a href="https://giovanipaul.github.io/ThreatLens/">Try the sample dashboard ↗</a><a href="https://github.com/giovanipaul/ThreatLens">Source code ↗</a></div><p class="details">Read-only sample data, loads instantly. Full app with login and log import runs on Render.</p></div><div class="project-image screenshot-image"><img src="assets/threatlens-screenshot-v3.png" alt="Screenshot of the ThreatLens dashboard showing event totals and a brute-force detection alert" loading="lazy"></div></article>
+<article class="project featured"><div class="project-copy"><p class="eyebrow">01 · Featured project</p><h3>ThreatLens</h3><p>A Python and FastAPI security log analyzer that turns OpenSSH authentication logs into structured events and alerts for investigation.</p><p>Logs are normalized into structured events first, then four detection rules flag patterns like brute-force attempts. Optional AI explanations sit on top of those alerts; the rules, not the model, decide what gets flagged.</p><p class="details">4 detection rules · 182 tests · 98% coverage</p><div class="project-links"><a href="https://giovanipaul.github.io/ThreatLens/">Try the sample dashboard ↗</a><a href="https://github.com/giovanipaul/ThreatLens">Source code ↗</a></div><p class="details">Read-only sample data, loads instantly. Full app with login and log import runs on Render.</p></div><div class="project-image screenshot-image"><img src="assets/threatlens-screenshot-v3.png" alt="Screenshot of the ThreatLens dashboard showing event totals and a brute-force detection alert" loading="lazy"></div>
 
 <div class="mini" id="mini-analyzer">
  <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
@@ -47,7 +47,7 @@
  </div>
  <div class="mini-foot"><button class="button button-dark" id="mini-run" type="button">Run sample log</button>
  <span class="mini-stats" id="mini-stats"></span><span class="sr-only" id="mini-status" role="status"></span></div>
-</div>
+</div></article>
 <style>
 .mini{margin-top:16px;background:#101318;color:#e8ebf0;border-radius:20px;overflow:hidden;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
 .mini-head{display:flex;align-items:center;gap:7px;padding:13px 18px;background:#171b22;border-bottom:1px solid #262c38}
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
 });
 </script>
-<div class="project-grid"><article class="project project-card"><div class="project-image screenshot-image phish-screenshot"><img src="assets/phishsense-screenshot-v4.png" alt="Screenshot of the PhishSense training home screen" loading="lazy"></div><div class="project-copy"><p class="eyebrow">02 · Security education</p><h3>PhishSense</h3><p>A Spring Boot phishing-awareness simulator for practicing how to identify suspicious messages.</p><div class="project-links"><a href="https://phishsense-7ado.onrender.com">Live demo ↗</a><a href="https://github.com/giovanipaul/PhishSense">Source code ↗</a></div></div><div class="teaser" id="phish-teaser">
+<div class="project-grid"><article class="project project-card"><div class="project-copy"><p class="eyebrow">02 · Security education</p><h3>PhishSense</h3><p>A Spring Boot phishing-awareness simulator for practicing how to identify suspicious messages.</p><div class="project-links"><a href="https://phishsense-7ado.onrender.com">Live demo ↗</a><a href="https://github.com/giovanipaul/PhishSense">Source code ↗</a></div></div><div class="project-image screenshot-image phish-screenshot"><img src="assets/phishsense-screenshot-v4.png" alt="Screenshot of the PhishSense training home screen" loading="lazy"></div><div class="teaser" id="phish-teaser">
  <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
  <strong>PhishSense · try one scenario</strong><span class="mini-tag">1 of 22 in the full app</span></div>
  <div class="teaser-body">
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </article>
-<article class="project project-card"><div class="project-image"><img src="assets/password-terminal-v2.png" alt="Secure Password Manager terminal creating an encrypted vault" loading="lazy"></div><div class="project-copy"><p class="eyebrow">03 · Security engineering</p><h3>Secure Password Manager</h3><p>A Java command-line password manager using AES-256-GCM and PBKDF2 (600,000 iterations) to protect an encrypted local vault. 43 JUnit tests.</p><div class="project-links"><a href="https://github.com/giovanipaul/SecurePasswordManager">Source code ↗</a></div></div>
+<article class="project project-card"><div class="project-copy"><p class="eyebrow">03 · Security engineering</p><h3>Secure Password Manager</h3><p>A Java command-line password manager using AES-256-GCM and PBKDF2 (600,000 iterations) to protect an encrypted local vault. 43 JUnit tests.</p><div class="project-links"><a href="https://github.com/giovanipaul/SecurePasswordManager">Source code ↗</a></div></div><div class="project-image"><img src="assets/password-terminal-v2.png" alt="Secure Password Manager terminal creating an encrypted vault" loading="lazy"></div>
 <div class="mini2" id="pw-demo">
  <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
  <strong>Try it · password strength</strong><span class="mini-tag">runs locally, nothing sent</span></div>
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </article>
-<article class="project project-card"><div class="project-image"><img src="assets/swolemates-thumb-v2.jpg" alt="SwoleMates app for finding a training partner" loading="lazy"></div><div class="project-copy"><p class="eyebrow">04 · Mobile</p><h3>SwoleMates</h3><p>Team senior project. My contribution was the nutrition and calorie tracker and the nutrition-goal calculator. The image and live app show the overall partner-discovery experience the team built.</p><div class="project-links"><a href="https://rehman20052.github.io/SwoleMates/">Live app ↗</a><a href="https://github.com/rehman20052/SwoleMates">Source code ↗</a></div></div>
+<article class="project project-card"><div class="project-copy"><p class="eyebrow">04 · Mobile</p><h3>SwoleMates</h3><p>Team senior project. My contribution was the nutrition and calorie tracker and the nutrition-goal calculator. The image and live app show the overall partner-discovery experience the team built.</p><div class="project-links"><a href="https://rehman20052.github.io/SwoleMates/">Live app ↗</a><a href="https://github.com/rehman20052/SwoleMates">Source code ↗</a></div></div><div class="project-image"><img src="assets/swolemates-thumb-v2.jpg" alt="SwoleMates app for finding a training partner" loading="lazy"></div>
 <div class="mini2 swole-demo" id="swole-tour" role="region" aria-label="SwoleMates screenshot tour">
  <div class="mini-head"><span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span><strong>SwoleMates · guided tour</strong></div>
  <div class="swole-body">
@@ -421,7 +421,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 <style>
 /* project spacing pass */
 .featured{margin-bottom:28px}
-#mini-analyzer{margin:0 0 56px}
+#mini-analyzer{grid-column:1/-1;margin:28px clamp(25px,3.5vw,45px) clamp(25px,3.5vw,45px)}
+.project .mini-idle{color:#8b94a5;font-size:13px}
 .project-grid{gap:28px}
 .project-card{padding:30px}
 .project-card .teaser{margin-top:22px}
